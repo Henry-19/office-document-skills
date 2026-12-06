@@ -1,10 +1,9 @@
 ---
 name: humanizer-anti-slop-writer
 description: >-
-  Anti-AI-slop editorial rewriting and humanization engine. Strips synthetic LLM
-  writing tells (cliche vocabulary, mechanical triads, em-dash overuse, buried leads,
-  throat-clearing intros) from emails, reports, articles, scripts, and landing pages
-  while preserving 100% factual accuracy and direct, high-clarity human voice.
+  Rewrites AI-generated prose to strip synthetic LLM tells (banned buzzwords,
+  mechanical triads, buried leads) while preserving strict factual accuracy. Use when
+  rewriting AI-generated emails, reports, articles, scripts, or landing pages.
 ---
 
 # Humanizer & Anti-Slop Writer (SKILL.md)
@@ -19,7 +18,9 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 2. **Purge AI Vocabulary Tells:** Ban hollow LLM crutches (`delve`, `tapestry`, `landscape`, `testament`, `realm`, `foster`, `underscore`, `beacon`, `game-changer`, `seamlessly`, `leverage`, `robust`, `navigate`, `pivotal`). Replace them with plain, concrete verbs and nouns.
 3. **Break Mechanical Rhythm:** Vary sentence length naturally (short punchy sentences mixed with measured explanations). Kill repetitive "Not only X, but also Y" parallelisms and compulsive rule-of-three lists.
 4. **Evidence Over Adjectives:** Replace vague praise ("innovative", "cutting-edge", "significant") with concrete numbers, mechanisms, or examples.
-5. **Preserve 100% Factual Fidelity:** Never invent statistics, soften legal/technical precision, or alter code/identifiers while humanizing tone.
+5. **Preserve Strict Factual Fidelity:** Never invent statistics, soften legal/technical precision, or alter code/identifiers while humanizing tone.
+- See `references/banned-vocabulary.md` for the full banned-word list and before/after examples.
+- **Loop-Back Rule:** If Pass 4 (Read-Aloud & Precision Gate) flags factual drift or leftover AI tells, return to Pass 2 before finalizing.
 
 ---
 
@@ -68,6 +69,20 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 
 - **Match User Language & Register:** Preserve the target language (English, Vietnamese, etc.) and desired tone (executive brief, casual email, technical docs, creator script).
 - **ADHD-Friendly Scannability:** Keep paragraphs $\le 3$ lines; bold only genuine decision anchors; never bury key numbers inside walls of text.
-- **Sole Author Git Attribution:** Commits must have strictly one author (`git config user.name` & `user.email`), zero `Co-authored-by:` trailers, and standalone `git push`.
+- **Git Policy:** Follow `references/shared/git-policy.md`.
 
-See `checklists/humanizer-audit.md` before delivering rewritten copy.
+## Common Rationalizations
+
+| Excuse | Rebuttal |
+| :--- | :--- |
+| "Keep the intro paragraph for context." | Buried leads lose the reader; put the core verdict in sentence 1. |
+| "One `leverage` or `robust` won't hurt." | AI tells cluster quickly; replace every banned word with a concrete verb or noun. |
+
+## Red Flags
+
+- Any banned AI buzzword (`delve`, `tapestry`, `leverage`, `robust`, `seamlessly`) remaining in output.
+- Altered numbers, dates, citations, or code identifiers.
+
+## Verification
+
+- [ ] Done when all 5 items in `checklists/humanizer-audit.md` pass with zero factual drift.

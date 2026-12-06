@@ -1,6 +1,6 @@
 # Humanizer & Anti-Slop Writer
 
-Editorial rewriting skill that eliminates recognizable AI writing tells, buried leads, and corporate fluff across emails, reports, articles, landing pages, and scripts while keeping 100% factual accuracy.
+Editorial rewriting skill that eliminates recognizable AI writing tells, buried leads, and corporate fluff across emails, reports, articles, landing pages, and scripts while preserving strict factual accuracy.
 
 ## Installation
 

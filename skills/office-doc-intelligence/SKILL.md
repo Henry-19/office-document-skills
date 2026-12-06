@@ -1,9 +1,8 @@
 ---
 name: office-doc-intelligence
 description: >-
-  Elite document intelligence skill for AI agents and AI web interfaces (Claude, Gemini, ChatGPT).
-  Enforces BLUF executive communication, extreme token optimization on every input and output,
-  structured data extraction from PDF/Word/Excel, and zero-hallucination citation discipline.
+  Applies BLUF executive communication, token-optimized input/output discipline, and
+  citation-grounded structured extraction to PDF/Word/Excel processing and generation.
   Use when processing, summarizing, comparing, or generating office documents.
 ---
 
@@ -114,44 +113,22 @@ Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal 
 
 ---
 
-## 5. Document-Type Specific Protocols
+## 5. Reference Protocols & Verification
 
-### 5.1 PDF Documents
-- **Text-Based PDFs:** Extract directly. Preserve table structure by converting to Markdown tables.
-- **Scanned / Image PDFs:** Immediately notify the user: "This PDF appears to be scanned/image-based. OCR processing may be needed for accurate extraction." Do not guess at illegible text.
-- **Multi-Column Layouts:** Read columns left-to-right, top-to-bottom. Flag if column ordering is ambiguous.
+See `references/document-type-protocols.md` and `references/token-budget-strategies.md`; run `checklists/document-analysis-preflight.md` first. Follow `references/shared/git-policy.md` when committing outputs.
 
-### 5.2 Word Documents (.docx)
-- **Preserve Hierarchy:** Maintain Heading 1 / Heading 2 structure in output summaries.
-- **Track Changes / Comments:** If present, summarize revision history separately from final content.
-- **Generation Defaults:** When creating new Word documents: Calibri/Arial 11pt, 1.15 line spacing, 1-inch margins, professional heading hierarchy.
+## Common Rationalizations
 
-### 5.3 Spreadsheets (.xlsx / .csv)
-- **Schema First:** Before analyzing data, output the column headers and data types as a compact schema table.
-- **Statistical Summaries:** Provide min/max/mean/median for numeric columns only when explicitly requested.
-- **Formula Preservation:** When editing, never silently overwrite formulas with static values.
+| Excuse | Rebuttal |
+| :--- | :--- |
+| "Paste the whole 60-page PDF into chat." | Scan the TOC first and extract only relevant sections to cut input tokens. |
+| "Estimate the missing figure from context." | Never extrapolate; state `"Not specified in source (p.X / §Y)"`. |
 
-### 5.4 Contracts & Legal Documents
-- **Clause Extraction:** Extract key clauses into a structured table: `| Clause | Section | Summary | Risk Level |`
-- **Obligation Tracking:** Identify parties, deadlines, penalties, and termination conditions.
-- **Verbatim Fidelity:** Legal language must be quoted exactly. Never paraphrase contractual terms.
+## Red Flags
 
----
+- Claims without page/section citations or rounded financial numbers.
+- Guessing text from scanned/image PDFs without flagging OCR need.
 
-## 6. Chat Session Token Budget Management
+## Verification
 
-For AI Web interfaces (Claude, Gemini, ChatGPT) where token budgets are limited per session:
-
-1. **Front-Load Critical Questions:** Ask your most important questions first, while full context is available.
-2. **Incremental Refinement:** Start broad ("Summarize this contract"), then drill down ("What are the termination clauses in Section 7?") rather than asking everything at once.
-3. **Context Reset Awareness:** When approaching token limits, explicitly instruct: "Summarize our findings so far in a compact reference block I can re-paste in a new session."
-4. **Avoid Echo Requests:** Never ask "Can you repeat what you said about X?" — instead, scroll up. Echo requests waste output tokens.
-
----
-
-## 7. Git Commit & Sole Author Policy
-
-When committing skill updates or document processing outputs to version control:
-- **Sole Author:** Exactly one author per commit (`git config user.name` / `user.email`).
-- **No Co-Authors:** Strictly prohibited from using `Co-authored-by:` trailers.
-- **Clean Messages:** Atomic, descriptive commit messages without tool signatures.
+- [ ] Run `checklists/document-analysis-preflight.md` and confirm BLUF format, exact citations, and ISO-8601 dates.
