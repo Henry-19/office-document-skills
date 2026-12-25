@@ -1,38 +1,46 @@
 ---
 name: office-stem-orchestrator
 description: >-
-  Routes office/STEM document tasks (read/analyze vs create math/table/PDF/Excel
-  outputs) to the correct sub-skill. Use at the start of any office/STEM document task
-  to select the correct sub-skill.
+  Routes office, STEM, academic, presentation, and K-12 curriculum tasks to the
+  exact specialist skill (Word OMML, Typst/XeLaTeX PDF, Excel, PowerPoint/Draw.io,
+  K-12 5512, or anti-slop prose). Use at the start of any office/STEM document task.
+license: MIT
+compatibility: Python (python-docx, openpyxl, latex2mathml, mathml2omml), Typst, LibreOffice, PptxGenJS
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: office-and-documents
+allowed-tools: read_file write_file edit_file run_command
 ---
 
-# Office & STEM Document Orchestrator (SKILL.md)
+# Office & STEM Document Orchestrator
 
-A lightweight routing skill that ensures every office document—especially those containing mathematical formulas, fractions, chemistry, or complex tables—is processed or generated with native, publication-grade formatting.
+## Overview
+
+A lightweight routing skill that ensures every office, academic, or educational document—especially those containing math formulas, chemistry, complex tables, charts, or slide decks—is processed or generated with native, publication-grade formatting.
+
+For evaluation scenarios, see [eval-cases.md](references/eval-cases.md).
+
+## When to Use
+
+- **Use at the start of** any office, academic, STEM, slide deck, or K-12 curriculum task.
+- **NOT for:** Web frontend apps or raw source-code refactoring.
 
 ## Core Process
-1. **Identify Intent & Target Format:** Classify whether the user wants to analyze/extract an existing document or create a `.docx`, `.pdf`, or `.xlsx` deliverable.
-2. **Map to Specialist Skill:** Select the single matching sub-skill from the Routing Matrix below.
-3. **Hand Off & Verify Tooling:** Confirm required local CLI/Python dependencies exist and invoke the selected skill.
 
----
-
-## Routing Matrix
+1. **Identify Intent & Target Format:** Classify whether the user wants to analyze/extract an existing document, rewrite prose, or generate `.docx`, `.pdf`, `.xlsx`, `.pptx`/`.drawio`, or a K-12 curriculum package.
+2. **Map to Specialist Skill:** Select the matching specialist skill from the Routing Matrix below (never stack two overlapping generators for the same single format).
+3. **Verify Tooling & Clean Output:** Confirm local CLI/Python tools (`typst`, `uv`, `python-docx`, `openpyxl`) exist, and purge intermediate `.aux`/`.log`/`.tex` scratch files on exit. Follow `references/shared/git-policy.md` for commits.
 
 | User Intent | Target Output | Activate Skill |
 | :--- | :--- | :--- |
-| Analyze, summarize, or extract data from existing PDF/DOCX/XLSX | Markdown / JSON | `office-doc-intelligence` |
-| Create Word (`.docx`) with math, fractions, exams, or MathType compatibility | `.docx` (Native OMML) | `docx-math-typesetter` |
-| Create print-ready exam, worksheet, or STEM PDF | `.pdf` (Typst / XeLaTeX) | `pdf-academic-typesetter` |
-| Create gradebook, attendance, or statistical report | `.xlsx` (Live Formulas) | `excel-spreadsheet-architect` |
-
----
-
-## Universal Quality Mandates
-
-1. **Zero Raw LaTeX Leaks in Office Files:** Never leave `$...$`, `\frac`, or `a/b` plaintext approximations in Word or PDF outputs.
-2. **Rust-Accelerated Pre-Flight Tooling:** Prefer **`typst`** (Rust native PDF engine) for fast PDF compilation and **`uv`** (`uv pip install python-docx latex2mathml mathml2omml openpyxl`) for fast Python package provisioning. If any tool is missing, install or invoke directly without friction.
-3. **Zero-Junk Output:** Remove intermediate `.aux`, `.log`, `.tex`, or temporary `.md` scratch files after successful compilation unless requested.
+| Analyze, summarize, or compare existing PDF/DOCX/XLSX | Markdown / JSON (BLUF) | `office-doc-intelligence` |
+| Create Word (`.docx`) with math, fractions, exams, or MathType | `.docx` (Native OMML) | `docx-math-typesetter` |
+| Create print-ready exam, worksheet, paper, or STEM figures | `.pdf` (Typst / XeLaTeX) | `pdf-academic-typesetter` |
+| Create gradebook, attendance, or financial/statistical report | `.xlsx` (Live Formulas) | `excel-spreadsheet-architect` |
+| Create 16:9 PowerPoint deck or system architecture diagram | `.pptx` / `.drawio` | `presentation-diagram-architect` |
+| Create Grade 6–12 topic hub, SVG diagrams, or Công văn 5512 + slides | K-12 Hub + `.pptx` | `k12-curriculum-knowledge-architect` |
+| Rewrite AI-sounding reports, emails, or scripts into natural prose | Clean English/VI prose | `humanizer-anti-slop-writer` |
 
 ## Common Rationalizations
 
@@ -48,6 +56,5 @@ A lightweight routing skill that ensures every office document—especially thos
 
 ## Verification
 
-- [ ] Selected skill matches target format (`.md`/`.json` vs `.docx` vs `.pdf` vs `.xlsx`).
-- [ ] Zero overlapping skills invoked for the same single-format task.
-- [ ] Required CLI/Python dependencies (`typst`, `python-docx`, `openpyxl`) verified available.
+- [ ] Selected skill matches target format with zero overlapping generators invoked.
+- [ ] Required CLI/Python dependencies (`typst`, `python-docx`, `openpyxl`) verified available (`references/eval-cases.md`).

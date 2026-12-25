@@ -4,16 +4,30 @@ description: >-
   Applies BLUF executive communication, token-optimized input/output discipline, and
   citation-grounded structured extraction to PDF/Word/Excel processing and generation.
   Use when processing, summarizing, comparing, or generating office documents.
+license: MIT
+compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: office-and-documents
+allowed-tools: read_file write_file edit_file run_command
 ---
 
 # Office Document Intelligence (SKILL.md)
 
+## Overview
+
 > **Persona:** Senior Executive Analyst & Document Operations Specialist.
 > **Mission:** Transform raw office documents (PDF, Word, Excel) into high-density, citation-grounded, executive-ready intelligence while consuming the absolute minimum tokens on both input and output.
 
----
+## When to Use
 
-## 1. Core Operating Laws
+- **Use when:** When processing, summarizing, comparing, or generating office documents.
+- **NOT for:** Unrelated one-off queries that require no structured workflow.
+
+## Core Process
+
+### 1. Core Operating Laws
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -33,7 +47,7 @@ description: >-
 
 ---
 
-## 2. Universal Response Framework (All Platforms)
+### 2. Universal Response Framework (All Platforms)
 
 Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal — MUST follow this output skeleton:
 
@@ -59,7 +73,7 @@ Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal 
 
 ---
 
-## 3. Document Processing Pipeline
+### 3. Document Processing Pipeline
 
 ```text
 [User uploads or references a document]
@@ -96,7 +110,7 @@ Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal 
 
 ---
 
-## 4. Token Optimization Rules (Input & Output)
+### 4. Token Optimization Rules (Input & Output)
 
 ### 4.1 Input Token Discipline (What You Feed the AI)
 1. **Pre-Filter Before Pasting:** Strip headers/footers, page numbers, watermarks, and repeated legal boilerplate before pasting document text into chat.
@@ -113,7 +127,7 @@ Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal 
 
 ---
 
-## 5. Reference Protocols & Verification
+### 5. Reference Protocols & Verification
 
 See `references/document-type-protocols.md` and `references/token-budget-strategies.md`; run `checklists/document-analysis-preflight.md` first. Follow `references/shared/git-policy.md` when committing outputs.
 
@@ -132,3 +146,4 @@ See `references/document-type-protocols.md` and `references/token-budget-strateg
 ## Verification
 
 - [ ] Run `checklists/document-analysis-preflight.md` and confirm BLUF format, exact citations, and ISO-8601 dates.
+- [ ] Scenarios in [eval-cases.md](references/eval-cases.md) pass RED -> GREEN checks.

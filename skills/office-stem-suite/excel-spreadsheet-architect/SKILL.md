@@ -4,15 +4,29 @@ description: >-
   Builds formula-driven, print-ready .xlsx workbooks (gradebooks, attendance, financial
   and statistical reports) via openpyxl with live formulas and A4 print scaling. Use
   when building a formula-driven Excel workbook such as a gradebook, tracker, or report.
+license: MIT
+compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: office-and-documents
+allowed-tools: read_file write_file edit_file run_command
 ---
 
 # Excel Spreadsheet Architect (SKILL.md)
 
+## Overview
+
 A Staff Data & Spreadsheet Engineer skill that turns raw tabular data into clean, dynamic, print-ready `.xlsx` workbooks with zero `###` truncation errors and zero hardcoded calculated values.
 
----
+## When to Use
 
-## 1. Core Operating Invariants
+- **Use when:** When building a formula-driven Excel workbook such as a gradebook, tracker, or report.
+- **NOT for:** Unrelated one-off queries that require no structured workflow.
+
+## Core Process
+
+### 1. Core Operating Invariants
 
 1. **Live Formulas Mandatory:** NEVER hardcode calculated totals, averages, grades, or rankings. Inject real Excel formulas (`=SUM(...)`, `=AVERAGE(...)`, `=IF(...)`, `=COUNTIF(...)`, `=RANK(...)`).
 2. **Zero `###` Column Truncation:** Programmatically calculate every column width using `AUTOFIT_PADDING = 5` (`max(len(str(val))) + AUTOFIT_PADDING` to cover Unicode/Vietnamese diacritics) and enable `wrap_text=True` on long text columns.
@@ -23,7 +37,7 @@ A Staff Data & Spreadsheet Engineer skill that turns raw tabular data into clean
 
 ---
 
-## 2. Execution Workflow
+### 2. Execution Workflow
 
 ```text
 [Tabular / Gradebook / Report Data]
@@ -49,7 +63,7 @@ A Staff Data & Spreadsheet Engineer skill that turns raw tabular data into clean
 └──────────────────────────────────────────┘
 ```
 
-## 3. Dependencies & References
+### 3. Dependencies & References
 
 - **Dependencies:** `openpyxl >= 3.1` (`pip install openpyxl`), LibreOffice (`soffice --headless`) for formula recalculation verification.
 - **Code & Audit:** See `references/excel-recipes.md` for code; run `checklists/excel-audit.md` before delivering.
@@ -69,3 +83,4 @@ A Staff Data & Spreadsheet Engineer skill that turns raw tabular data into clean
 ## Verification
 
 - [ ] `checklists/excel-audit.md` passes and LibreOffice headless export shows 0 formula errors.
+- [ ] Scenarios in [eval-cases.md](references/eval-cases.md) pass RED -> GREEN checks.

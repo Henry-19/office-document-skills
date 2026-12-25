@@ -5,15 +5,29 @@ description: >-
   MathType compatibility, non-splitting tables, and page-break hygiene. Use when
   generating a Word document containing math formulas, fractions, exams, or
   MathType-editable equations.
+license: MIT
+compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: office-and-documents
+allowed-tools: read_file write_file edit_file run_command
 ---
 
 # DOCX Math & Academic Typesetter (SKILL.md)
 
+## Overview
+
 A specialized Word (`.docx`) engineering skill built for educators, STEM authors, and technical writers. Eliminates the #1 AI failure mode in Word generation: leaking raw LaTeX (`$...$`), broken text fractions (`a/b`), and shattered table layouts.
 
----
+## When to Use
 
-## 1. Core Operating Invariants
+- **Use when:** When generating a Word document containing math formulas, fractions, exams, or MathType-editable equations.
+- **NOT for:** Unrelated one-off queries that require no structured workflow.
+
+## Core Process
+
+### 1. Core Operating Invariants
 
 1. **Zero Raw Math Leaks:** NEVER emit raw LaTeX (`$\frac{a}{b}$`) or plain-text approximations (`a/b`, `x^2`, `sqrt(x)`) into `.docx` paragraphs.
 2. **Native OMML Mandatory:** All mathematical expressions MUST be injected as **Office Math Markup Language (`<m:oMath>` / `<m:oMathPara>`)** so they render crisply in Microsoft Word and can be batch-converted to **MathType** via *MathType -> Convert Equations (Word OMML to MathType)*.
@@ -26,7 +40,7 @@ A specialized Word (`.docx`) engineering skill built for educators, STEM authors
 
 ---
 
-## 2. Conversion Pipeline (LaTeX $\rightarrow$ MathML $\rightarrow$ OMML)
+### 2. Conversion Pipeline (LaTeX $\rightarrow$ MathML $\rightarrow$ OMML)
 
 Choose the cleanest deterministic path available in the environment:
 
@@ -39,7 +53,7 @@ See `references/omml-recipes.md` for copy-ready Python helpers and Pandoc refere
 
 ---
 
-## 3. Execution Workflow
+### 3. Execution Workflow
 
 ```text
 [Content with Math / Tables]
@@ -67,7 +81,7 @@ See `references/omml-recipes.md` for copy-ready Python helpers and Pandoc refere
 
 ---
 
-## 4. Pre-Delivery Verification Gate
+### 4. Pre-Delivery Verification Gate
 
 Run `checklists/docx-audit.md`.
 
@@ -86,3 +100,4 @@ Run `checklists/docx-audit.md`.
 ## Verification
 
 - [ ] `checklists/docx-audit.md` passes and `word/document.xml` contains `<m:oMath>` with zero raw `$` leaks.
+- [ ] Scenarios in [eval-cases.md](references/eval-cases.md) pass RED -> GREEN checks.

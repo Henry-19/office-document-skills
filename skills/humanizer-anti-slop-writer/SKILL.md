@@ -4,15 +4,29 @@ description: >-
   Rewrites AI-generated prose to strip synthetic LLM tells (banned buzzwords,
   mechanical triads, buried leads) while preserving strict factual accuracy. Use when
   rewriting AI-generated emails, reports, articles, scripts, or landing pages.
+license: MIT
+compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: office-and-documents
+allowed-tools: read_file write_file edit_file run_command
 ---
 
 # Humanizer & Anti-Slop Writer (SKILL.md)
 
+## Overview
+
 Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. Eliminates corporate puffery and buried answers without sacrificing factual precision or technical depth.
 
----
+## When to Use
 
-## 1. Core Operating Philosophy (5 Laws of Human-Grade Writing)
+- **Use when:** When rewriting AI-generated emails, reports, articles, scripts, or landing pages.
+- **NOT for:** Unrelated one-off queries that require no structured workflow.
+
+## Core Process
+
+### 1. Core Operating Philosophy (5 Laws of Human-Grade Writing)
 
 1. **Answer First (Zero Buried Leads):** Put the core answer, verdict, or takeaway in sentence 1. Never open with throat-clearing ("In today's fast-paced digital landscape...", "It is important to note that...").
 2. **Purge AI Vocabulary Tells:** Ban hollow LLM crutches (`delve`, `tapestry`, `landscape`, `testament`, `realm`, `foster`, `underscore`, `beacon`, `game-changer`, `seamlessly`, `leverage`, `robust`, `navigate`, `pivotal`). Replace them with plain, concrete verbs and nouns.
@@ -24,7 +38,7 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 
 ---
 
-## 2. Four-Pass Humanization Pipeline
+### 2. Four-Pass Humanization Pipeline
 
 ```text
 [Draft / AI-Generated Text]
@@ -52,7 +66,7 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 
 ---
 
-## 3. AI-Slop Detection & Replacement Table
+### 3. AI-Slop Detection & Replacement Table
 
 | AI Tell (Cut) | Human Replacement |
 | :--- | :--- |
@@ -65,7 +79,7 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 
 ---
 
-## 4. Constraints & Guardrails
+### 4. Constraints & Guardrails
 
 - **Match User Language & Register:** Preserve the target language (English, Vietnamese, etc.) and desired tone (executive brief, casual email, technical docs, creator script).
 - **ADHD-Friendly Scannability:** Keep paragraphs $\le 3$ lines; bold only genuine decision anchors; never bury key numbers inside walls of text.
@@ -86,3 +100,4 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 ## Verification
 
 - [ ] Done when all 5 items in `checklists/humanizer-audit.md` pass with zero factual drift.
+- [ ] Scenarios in [eval-cases.md](references/eval-cases.md) pass RED -> GREEN checks.
