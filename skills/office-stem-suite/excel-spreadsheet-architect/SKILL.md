@@ -1,9 +1,6 @@
 ---
 name: excel-spreadsheet-architect
-description: >-
-  Builds formula-driven, print-ready .xlsx workbooks (gradebooks, attendance, financial
-  and statistical reports) via openpyxl with live formulas and A4 print scaling. Use
-  when building a formula-driven Excel workbook such as a gradebook, tracker, or report.
+description: Builds formula-driven, print-ready .xlsx workbooks (gradebooks, trackers, reports) via openpyxl. Use when building live-formula Excel spreadsheets.
 license: MIT
 compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
 metadata:
@@ -13,8 +10,7 @@ metadata:
 allowed-tools: read_file write_file edit_file run_command
 ---
 
-# Excel Spreadsheet Architect (SKILL.md)
-
+# Excel Spreadsheet Architect
 ## Overview
 
 A Staff Data & Spreadsheet Engineer skill that turns raw tabular data into clean, dynamic, print-ready `.xlsx` workbooks with zero `###` truncation errors and zero hardcoded calculated values.
@@ -35,33 +31,17 @@ A Staff Data & Spreadsheet Engineer skill that turns raw tabular data into clean
    - `HEADER_FILL = "#1F4E78"` (bold white text), `CELL_BORDER = "#D9D9D9"`, `ZEBRA_FILL = "#F5F7FA"`, and explicit number formats (`0.00`, `#,##0`, `0.0%`).
 4. **A4 Print-Ready Setup:** Configure `ws.page_setup.paperSize = ws.PAPERSIZE_A4`, `ws.sheet_properties.pageSetUpPr.fitToPage = True`, `fitToWidth = 1`, `fitToHeight = 0`.
 
----
-
 ### 2. Execution Workflow
 
-```text
-[Tabular / Gradebook / Report Data]
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 1: Structure & Formula Mapping      │ ──► Separate raw inputs from dynamic formula columns
-└──────────────────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 2: Build via openpyxl               │ ──► Apply fonts, borders, number formats, zebra fill
-└──────────────────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 3: Auto-Fit, Charts & Print Config  │ ──► Pad column widths, add charts/CF, set A4 fit-to-page
-└──────────────────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 4: Recalc & Sanity Check            │ ──► Recalculate via LibreOffice (openpyxl has no calc engine); 0 #REF!/#NAME? errors
-└──────────────────────────────────────────┘
-```
+- [Tabular / Gradebook / Report Data]
+- ▼
+- Step 1: Structure & Formula Mapping | ► Separate raw inputs from dynamic formula columns
+- ▼
+- Step 2: Build via openpyxl | ► Apply fonts, borders, number formats, zebra fill
+- ▼
+- Step 3: Auto-Fit, Charts & Print Config | ► Pad column widths, add charts/CF, set A4 fit-to-page
+- ▼
+- Step 4: Recalc & Sanity Check | ► Recalculate via LibreOffice (openpyxl has no calc engine); 0 #REF!/#NAME? errors
 
 ### 3. Dependencies & References
 

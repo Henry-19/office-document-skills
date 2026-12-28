@@ -1,9 +1,6 @@
 ---
 name: humanizer-anti-slop-writer
-description: >-
-  Rewrites AI-generated prose to strip synthetic LLM tells (banned buzzwords,
-  mechanical triads, buried leads) while preserving strict factual accuracy. Use when
-  rewriting AI-generated emails, reports, articles, scripts, or landing pages.
+description: Strips synthetic AI prose tells (buzzwords, mechanical triads, buried leads) while keeping facts exact. Use when rewriting emails, reports, articles, or scripts.
 license: MIT
 compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
 metadata:
@@ -13,8 +10,7 @@ metadata:
 allowed-tools: read_file write_file edit_file run_command
 ---
 
-# Humanizer & Anti-Slop Writer (SKILL.md)
-
+# Humanizer & Anti-Slop Writer
 ## Overview
 
 Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. Eliminates corporate puffery and buried answers without sacrificing factual precision or technical depth.
@@ -36,35 +32,17 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 - See `references/banned-vocabulary.md` for the full banned-word list and before/after examples.
 - **Loop-Back Rule:** If Pass 4 (Read-Aloud & Precision Gate) flags factual drift or leftover AI tells, return to Pass 2 before finalizing.
 
----
-
 ### 2. Four-Pass Humanization Pipeline
 
-```text
-[Draft / AI-Generated Text]
-             │
-             ▼
-┌────────────────────────────────────────────────────────┐
-│ Pass 1: Lead Extraction & Fluff Amputation             │ ── Move key point to line 1; delete filler intros/outros
-└────────────────────────────────────────────────────────┘
-             │
-             ▼
-┌────────────────────────────────────────────────────────┐
-│ Pass 2: AI-Tell Scrubbing                              │ ── Strip banned buzzwords, em-dash spam, hedging clichés
-└────────────────────────────────────────────────────────┘
-             │
-             ▼
-┌────────────────────────────────────────────────────────┐
-│ Pass 3: Voice & Rhythm Calibration                     │ ── Vary cadence, active voice, match audience register
-└────────────────────────────────────────────────────────┘
-             │
-             ▼
-┌────────────────────────────────────────────────────────┐
-│ Pass 4: Read-Aloud & Precision Gate                    │ ── Verify clarity, zero factual drift, scannable layout
-└────────────────────────────────────────────────────────┘
-```
-
----
+- [Draft / AI-Generated Text]
+- ▼
+- Pass 1: Lead Extraction & Fluff Amputation | Move key point to line 1; delete filler intros/outros
+- ▼
+- Pass 2: AI-Tell Scrubbing | Strip banned buzzwords, em-dash spam, hedging clichés
+- ▼
+- Pass 3: Voice & Rhythm Calibration | Vary cadence, active voice, match audience register
+- ▼
+- Pass 4: Read-Aloud & Precision Gate | Verify clarity, zero factual drift, scannable layout
 
 ### 3. AI-Slop Detection & Replacement Table
 
@@ -76,8 +54,6 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 | "Not only does it X, it also Y." | "It does X and Y." |
 | Excessive `—` em-dashes in every sentence | Use periods, commas, or parentheses; cap em-dashes at $\le 1$ per paragraph. |
 | "In conclusion, by leveraging..." | End cleanly on the final concrete action or takeaway. |
-
----
 
 ### 4. Constraints & Guardrails
 

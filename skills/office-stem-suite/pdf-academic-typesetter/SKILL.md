@@ -1,11 +1,6 @@
 ---
 name: pdf-academic-typesetter
-description: >-
-  Compiles camera-ready academic papers, multi-panel scientific research figures,
-  formula-rich worksheets, and print-ready PDFs via Typst (default) or XeLaTeX with
-  strict physical column constraints, colorblind-safe palettes, and non-splitting layout blocks.
-  Use when compiling camera-ready academic papers, scientific figures, formula-rich worksheets,
-  or print-ready PDFs.
+description: Compiles camera-ready papers, scientific figures, worksheets, and PDFs via Typst (default) or XeLaTeX. Use for print-ready academic or formula-rich PDFs.
 license: MIT
 compatibility: Typst (default) or XeLaTeX, Matplotlib PGF backend
 metadata:

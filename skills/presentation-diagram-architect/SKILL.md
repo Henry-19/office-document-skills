@@ -1,10 +1,6 @@
 ---
 name: presentation-diagram-architect
-description: >-
-  Designs editorial Canva-ready 16:9 PowerPoint decks (.pptx) from Canva templates or
-  visual references (ref-to-pptx), native Draw.io diagrams (.drawio + PNG/SVG), and
-  visual render QA contact sheets. Use when building technical pitch decks, project
-  presentations, or system diagrams.
+description: Builds Canva-ready 16:9 .pptx decks (template cloning, ref-to-pptx), .drawio diagrams, and visual QA contact sheets. Use for pitch decks or system diagrams.
 license: MIT
 compatibility: Python (python-pptx, Pillow), Microsoft PowerPoint COM or LibreOffice, PptxGenJS, Draw.io CLI, Canva MCP
 metadata:

@@ -1,10 +1,6 @@
 ---
 name: docx-math-typesetter
-description: >-
-  Generates publication-grade Word (.docx) with native editable OMML equations,
-  MathType compatibility, non-splitting tables, and page-break hygiene. Use when
-  generating a Word document containing math formulas, fractions, exams, or
-  MathType-editable equations.
+description: Generates publication-grade Word (.docx) with native editable OMML/MathType equations and clean breaks. Use when building Word docs with math or exams.
 license: MIT
 compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
 metadata:
@@ -14,8 +10,7 @@ metadata:
 allowed-tools: read_file write_file edit_file run_command
 ---
 
-# DOCX Math & Academic Typesetter (SKILL.md)
-
+# DOCX Math & Academic Typesetter
 ## Overview
 
 A specialized Word (`.docx`) engineering skill built for educators, STEM authors, and technical writers. Eliminates the #1 AI failure mode in Word generation: leaking raw LaTeX (`$...$`), broken text fractions (`a/b`), and shattered table layouts.
@@ -38,8 +33,6 @@ A specialized Word (`.docx`) engineering skill built for educators, STEM authors
    - Set explicit `w:tblW` and cell padding (`top/bottom: 80 dxa`, `left/right: 120 dxa`).
    - Apply `w:cantSplit` to every table row and `keep_with_next = True` on question stems so A/B/C/D options never orphan onto the next page.
 
----
-
 ### 2. Conversion Pipeline (LaTeX $\rightarrow$ MathML $\rightarrow$ OMML)
 
 Choose the cleanest deterministic path available in the environment:
@@ -51,35 +44,17 @@ Choose the cleanest deterministic path available in the environment:
 
 See `references/omml-recipes.md` for copy-ready Python helpers and Pandoc reference styling.
 
----
-
 ### 3. Execution Workflow
 
-```text
-[Content with Math / Tables]
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 1: Sanitize & Normalize Math        │ ──► Ensure valid LaTeX delimiters ($...$ / $$...$$)
-└──────────────────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 2: Select Engine (Pandoc vs Python) │ ──► Pandoc for prose/exams; python-docx for complex tables
-└──────────────────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 3: Inject Native OMML + Layout Rules│ ──► Cambria Math, cantSplit rows, explicit column widths
-└──────────────────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────────────────┐
-│ Step 4: XML & Visual Verification        │ ──► Confirm <m:oMath> nodes exist; zero raw '$' leaks
-└──────────────────────────────────────────┘
-```
-
----
+- [Content with Math / Tables]
+- ▼
+- Step 1: Sanitize & Normalize Math | ► Ensure valid LaTeX delimiters ($...$ / $$...$$)
+- ▼
+- Step 2: Select Engine (Pandoc vs Python) | ► Pandoc for prose/exams; python-docx for complex tables
+- ▼
+- Step 3: Inject Native OMML + Layout Rules | ► Cambria Math, cantSplit rows, explicit column widths
+- ▼
+- Step 4: XML & Visual Verification | ► Confirm <m:oMath> nodes exist; zero raw '$' leaks
 
 ### 4. Pre-Delivery Verification Gate
 

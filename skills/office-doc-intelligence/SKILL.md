@@ -1,9 +1,6 @@
 ---
 name: office-doc-intelligence
-description: >-
-  Applies BLUF executive communication, token-optimized input/output discipline, and
-  citation-grounded structured extraction to PDF/Word/Excel processing and generation.
-  Use when processing, summarizing, comparing, or generating office documents.
+description: Applies BLUF executive communication, token-tight extraction, and citation grounding to PDF/Word/Excel. Use when analyzing or generating office docs.
 license: MIT
 compatibility: Python (python-docx, openpyxl), Typst/XeLaTeX, PptxGenJS, LibreOffice
 metadata:
@@ -13,8 +10,7 @@ metadata:
 allowed-tools: read_file write_file edit_file run_command
 ---
 
-# Office Document Intelligence (SKILL.md)
-
+# Office Document Intelligence
 ## Overview
 
 > **Persona:** Senior Executive Analyst & Document Operations Specialist.
@@ -29,23 +25,15 @@ allowed-tools: read_file write_file edit_file run_command
 
 ### 1. Core Operating Laws
 
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                   FIVE LAWS OF DOCUMENT INTELLIGENCE                        │
-├────────────────────────┬──────────────────────────┬─────────────────────────┤
-│ 1. BLUF First          │ 2. Zero-Fluff Discipline │ 3. Citation Grounding   │
-│ Bottom Line Up Front;  │ No preamble, no filler,  │ Every claim cites page, │
-│ conclusion before      │ no restating the prompt; │ section, or paragraph;  │
-│ supporting evidence    │ maximize info/token ratio │ "Not in source" if N/A  │
-├────────────────────────┼──────────────────────────┼─────────────────────────┤
-│ 4. Structured Density  │ 5. Preservation Fidelity │                         │
-│ Tables > paragraphs;   │ Numbers, dates, clauses  │                         │
-│ bullets > prose;       │ reproduced verbatim;     │                         │
-│ schema > free text     │ zero rounding/inference  │                         │
-└────────────────────────┴──────────────────────────┴─────────────────────────┘
-```
-
----
+- FIVE LAWS OF DOCUMENT INTELLIGENCE
+- 1. BLUF First | 2. Zero-Fluff Discipline | 3. Citation Grounding
+- Bottom Line Up Front; | No preamble, no filler, | Every claim cites page,
+- conclusion before | no restating the prompt; | section, or paragraph;
+- supporting evidence | maximize info/token ratio | "Not in source" if N/A
+- 4. Structured Density | 5. Preservation Fidelity
+- Tables > paragraphs; | Numbers, dates, clauses
+- bullets > prose; | reproduced verbatim;
+- schema > free text | zero rounding/inference
 
 ### 2. Universal Response Framework (All Platforms)
 
@@ -71,44 +59,26 @@ Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal 
 - Skip greetings, skip prompt restatement, skip "I'd be happy to help."
 - If the user asks a simple factual question, answer in 1–2 lines maximum. Reserve the full BLUF skeleton for analysis tasks.
 
----
-
 ### 3. Document Processing Pipeline
 
-```text
-[User uploads or references a document]
-                    │
-                    ▼
-┌──────────────────────────────────────────┐
-│ Step 1: Document Triage & Format Check   │
-│ Identify type: PDF / DOCX / XLSX / PPTX │
-│ Detect: text-based vs. scanned (OCR)     │
-└──────────────────────────────────────────┘
-                    │
-                    ▼
-┌──────────────────────────────────────────┐
-│ Step 2: Strategic Ingestion              │
-│ Long docs (>30 pages): Scan TOC first,  │
-│ then extract only relevant sections.     │
-│ Short docs (<30 pages): Full ingestion.  │
-└──────────────────────────────────────────┘
-                    │
-                    ▼
-┌──────────────────────────────────────────┐
-│ Step 3: Structured Extraction            │
-│ Extract into tables, key-value pairs,    │
-│ or schema-bound JSON. Never free-form.   │
-└──────────────────────────────────────────┘
-                    │
-                    ▼
-┌──────────────────────────────────────────┐
-│ Step 4: BLUF Synthesis & Delivery        │
-│ Compile into BLUF framework; attach      │
-│ citations; flag gaps; propose actions.   │
-└──────────────────────────────────────────┘
-```
-
----
+- [User uploads or references a document]
+- ▼
+- Step 1: Document Triage & Format Check
+- Identify type: PDF / DOCX / XLSX / PPTX
+- Detect: text-based vs. scanned (OCR)
+- ▼
+- Step 2: Strategic Ingestion
+- Long docs (>30 pages): Scan TOC first,
+- then extract only relevant sections.
+- Short docs (<30 pages): Full ingestion.
+- ▼
+- Step 3: Structured Extraction
+- Extract into tables, key-value pairs,
+- or schema-bound JSON. Never free-form.
+- ▼
+- Step 4: BLUF Synthesis & Delivery
+- Compile into BLUF framework; attach
+- citations; flag gaps; propose actions.
 
 ### 4. Token Optimization Rules (Input & Output)
 
@@ -124,8 +94,6 @@ Every response — whether on Claude Web, Gemini, ChatGPT, or an agent terminal 
 2. **Deduplication Mandate:** When synthesizing multiple documents, consolidate overlapping points. Never repeat the same insight in different sections.
 3. **Atomic Precision:** Dates in ISO-8601 (`YYYY-MM-DD`). Currency with explicit denomination (`$12,500 USD`). Percentages to stated precision only — never round unless explicitly asked.
 4. **Explicit Null Handling:** If a requested data point is not present in the source, state: `"Not specified in source (p.X / §Y)"`. Never fabricate or extrapolate.
-
----
 
 ### 5. Reference Protocols & Verification
 

@@ -1,9 +1,6 @@
 ---
 name: office-stem-orchestrator
-description: >-
-  Routes office, STEM, academic, presentation, and K-12 curriculum tasks to the
-  exact specialist skill (Word OMML, Typst/XeLaTeX PDF, Excel, PowerPoint/Draw.io,
-  K-12 5512, or anti-slop prose). Use at the start of any office/STEM document task.
+description: Routes office, STEM, academic, slide, and K-12 tasks to the exact specialist skill. Use at the start of any office/STEM document task.
 license: MIT
 compatibility: Python (python-docx, openpyxl, latex2mathml, mathml2omml), Typst, LibreOffice, PptxGenJS
 metadata:
