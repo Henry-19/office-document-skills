@@ -57,7 +57,7 @@ Rewrites robotic, generic LLM prose into sharp, natural, direct human writing. E
 
 ### 4. Constraints & Guardrails
 
-- **Match User Language & Register:** Preserve the target language (English, Vietnamese, etc.) and desired tone (executive brief, casual email, technical docs, creator script).
+- **Match User Language & Register (Rule-Based Multilingual Anti-Slop):** Scrub synthetic tells across English, Vietnamese (e.g., `"Trong bối cảnh chuyển đổi số..."`, `"không chỉ X mà còn Y"`, `"đóng vai trò then chốt"`), and Asian/European registers without needing a frontier model (`not-just-x` pattern). Keep plain, non-tech language for SME/client-facing copy.
 - **ADHD-Friendly Scannability:** Keep paragraphs $\le 3$ lines; bold only genuine decision anchors; never bury key numbers inside walls of text.
 - **Git Policy:** Follow `references/shared/git-policy.md`.
 
